@@ -424,9 +424,6 @@ export default function FinanceDashboard() {
               <h1 className="text-lg font-bold tracking-tight bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">
                 FinDash Pro
               </h1>
-              <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                Static SSG
-              </span>
             </div>
             <p className={`text-xs ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
               Mês ativo: <strong className="font-semibold text-slate-300">{formatMonthLabel(selectedMonth)}</strong>
@@ -624,11 +621,16 @@ export default function FinanceDashboard() {
                 </span>
               </div>
 
-              <div
-                className={`mt-3 pt-3 border-t flex items-center justify-between text-[11px] gap-1 font-mono ${
-                  isLight ? 'border-slate-200' : 'border-slate-800/80'
-                }`}
-              >
+              {/* Barra de Progresso, no lugar da linha divisória */}
+              <div className="mt-3 w-full bg-slate-200 dark:bg-slate-800/80 rounded-full h-1.5 overflow-hidden flex">
+                <div
+                  className="bg-emerald-500 h-full transition-all duration-500"
+                  style={{ width: `${Math.min(100, summary?.paidIncomePercent ?? 0)}%` }}
+                />
+                <div className="bg-amber-500/50 h-full flex-1" />
+              </div>
+
+              <div className="mt-2.5 flex items-center justify-between text-[11px] gap-1 font-mono">
                 <span className="flex items-center gap-1 text-emerald-500">
                   <CheckCircle2 className="w-3 h-3 flex-shrink-0" />
                   <span>{formatBRL(summary?.paidIncome ?? 0)}</span>
@@ -675,11 +677,16 @@ export default function FinanceDashboard() {
                 </span>
               </div>
 
-              <div
-                className={`mt-3 pt-3 border-t flex items-center justify-between text-[11px] gap-1 font-mono ${
-                  isLight ? 'border-slate-200' : 'border-slate-800/80'
-                }`}
-              >
+              {/* Barra de Progresso, no lugar da linha divisória */}
+              <div className="mt-3 w-full bg-slate-200 dark:bg-slate-800/80 rounded-full h-1.5 overflow-hidden flex">
+                <div
+                  className="bg-emerald-500 h-full transition-all duration-500"
+                  style={{ width: `${Math.min(100, summary?.paidExpensePercent ?? 0)}%` }}
+                />
+                <div className="bg-amber-500/50 h-full flex-1" />
+              </div>
+
+              <div className="mt-2.5 flex items-center justify-between text-[11px] gap-1 font-mono">
                 <span className="flex items-center gap-1 text-emerald-500">
                   <CheckCircle2 className="w-3 h-3 flex-shrink-0" />
                   <span>{formatBRL(summary?.paidExpense ?? 0)}</span>
@@ -726,11 +733,16 @@ export default function FinanceDashboard() {
                 </span>
               </div>
 
-              <div
-                className={`mt-3 pt-3 border-t flex items-center justify-between text-[11px] gap-1 font-mono ${
-                  isLight ? 'border-slate-200' : 'border-slate-800/80'
-                }`}
-              >
+              {/* Barra de Progresso da meta, no lugar da linha divisória */}
+              <div className="mt-3 w-full bg-slate-200 dark:bg-slate-800/80 rounded-full h-1.5 overflow-hidden flex">
+                <div
+                  className="bg-emerald-500 h-full transition-all duration-500"
+                  style={{ width: `${Math.min(100, summary?.reserve?.progressPercent ?? 0)}%` }}
+                />
+                <div className="bg-emerald-500/20 h-full flex-1" />
+              </div>
+
+              <div className="mt-2.5 flex items-center justify-between text-[11px] gap-1 font-mono">
                 <span className="flex items-center gap-1 text-slate-400">
                   <Target className="w-3 h-3 flex-shrink-0 text-emerald-500" />
                   <span>Meta: {formatBRL(summary?.reserve?.target ?? 0)}</span>
