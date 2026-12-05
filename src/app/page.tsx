@@ -612,6 +612,9 @@ export default function FinanceDashboard() {
             </div>
 
             <div className="mt-3">
+              <span className={`text-[11px] font-medium ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                Total do mês
+              </span>
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className={`text-2xl font-black tracking-tight tabular-nums ${isLight ? 'text-emerald-600' : 'text-emerald-400'}`}>
                   {formatBRL(summary?.totalIncome ?? 0)}
@@ -621,16 +624,11 @@ export default function FinanceDashboard() {
                 </span>
               </div>
 
-              {/* Barra de Progresso */}
-              <div className="mt-3 w-full bg-slate-200 dark:bg-slate-800/80 rounded-full h-1.5 overflow-hidden flex">
-                <div
-                  className="bg-emerald-500 h-full transition-all duration-500"
-                  style={{ width: `${Math.min(100, summary?.paidIncomePercent ?? 0)}%` }}
-                />
-                <div className="bg-amber-500/50 h-full flex-1" />
-              </div>
-
-              <div className="mt-2.5 flex items-center justify-between text-[11px] gap-1 font-mono">
+              <div
+                className={`mt-3 pt-3 border-t flex items-center justify-between text-[11px] gap-1 font-mono ${
+                  isLight ? 'border-slate-200' : 'border-slate-800/80'
+                }`}
+              >
                 <span className="flex items-center gap-1 text-emerald-500">
                   <CheckCircle2 className="w-3 h-3 flex-shrink-0" />
                   <span>{formatBRL(summary?.paidIncome ?? 0)}</span>
@@ -665,6 +663,9 @@ export default function FinanceDashboard() {
             </div>
 
             <div className="mt-3">
+              <span className={`text-[11px] font-medium ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                Total do mês
+              </span>
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className={`text-2xl font-black tracking-tight tabular-nums ${isLight ? 'text-rose-600' : 'text-rose-400'}`}>
                   {formatBRL(summary?.totalExpense ?? 0)}
@@ -674,16 +675,11 @@ export default function FinanceDashboard() {
                 </span>
               </div>
 
-              {/* Barra de Progresso */}
-              <div className="mt-3 w-full bg-slate-200 dark:bg-slate-800/80 rounded-full h-1.5 overflow-hidden flex">
-                <div
-                  className="bg-emerald-500 h-full transition-all duration-500"
-                  style={{ width: `${Math.min(100, summary?.paidExpensePercent ?? 0)}%` }}
-                />
-                <div className="bg-amber-500/50 h-full flex-1" />
-              </div>
-
-              <div className="mt-2.5 flex items-center justify-between text-[11px] gap-1 font-mono">
+              <div
+                className={`mt-3 pt-3 border-t flex items-center justify-between text-[11px] gap-1 font-mono ${
+                  isLight ? 'border-slate-200' : 'border-slate-800/80'
+                }`}
+              >
                 <span className="flex items-center gap-1 text-emerald-500">
                   <CheckCircle2 className="w-3 h-3 flex-shrink-0" />
                   <span>{formatBRL(summary?.paidExpense ?? 0)}</span>
@@ -718,6 +714,9 @@ export default function FinanceDashboard() {
             </div>
 
             <div className="mt-3">
+              <span className={`text-[11px] font-medium ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                Acumulado
+              </span>
               <div className="flex items-baseline justify-between gap-2">
                 <h3 className={`text-2xl font-black tracking-tight tabular-nums ${isLight ? 'text-emerald-600' : 'text-emerald-400'}`}>
                   {formatBRL(summary?.reserve?.current ?? 0)}
@@ -727,16 +726,11 @@ export default function FinanceDashboard() {
                 </span>
               </div>
 
-              {/* Barra de Progresso no mesmo estilo */}
-              <div className="mt-3 w-full bg-slate-200 dark:bg-slate-800/80 rounded-full h-1.5 overflow-hidden flex">
-                <div
-                  className="bg-emerald-500 h-full transition-all duration-500"
-                  style={{ width: `${Math.min(100, summary?.reserve?.progressPercent ?? 0)}%` }}
-                />
-                <div className="bg-emerald-500/20 h-full flex-1" />
-              </div>
-
-              <div className="mt-2.5 flex items-center justify-between text-[11px] gap-1 font-mono">
+              <div
+                className={`mt-3 pt-3 border-t flex items-center justify-between text-[11px] gap-1 font-mono ${
+                  isLight ? 'border-slate-200' : 'border-slate-800/80'
+                }`}
+              >
                 <span className="flex items-center gap-1 text-slate-400">
                   <Target className="w-3 h-3 flex-shrink-0 text-emerald-500" />
                   <span>Meta: {formatBRL(summary?.reserve?.target ?? 0)}</span>
