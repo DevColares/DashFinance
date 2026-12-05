@@ -770,13 +770,43 @@ export default function FinanceDashboard() {
             </div>
 
             <div className="mt-3">
-              <h3 className={`text-2xl font-black tracking-tight tabular-nums ${isLight ? 'text-indigo-600' : 'text-indigo-400'}`}>
-                {formatBRL(summary?.balance ?? 0)}
+              <span className={`text-[11px] font-medium ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                Saldo atual
+              </span>
+              <h3
+                className={`text-2xl font-black tracking-tight tabular-nums ${
+                  (summary?.currentBalance ?? 0) >= 0
+                    ? isLight
+                      ? 'text-emerald-600'
+                      : 'text-emerald-400'
+                    : isLight
+                      ? 'text-rose-600'
+                      : 'text-rose-400'
+                }`}
+              >
+                {formatBRL(summary?.currentBalance ?? 0)}
               </h3>
-              <div className="mt-2 flex items-center gap-2">
-                <span className="text-xs text-slate-400">Poupança:</span>
-                <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                  {summary?.savingsRate}%
+              <div
+                className={`mt-3 pt-3 border-t flex items-center justify-between ${
+                  isLight ? 'border-slate-200' : 'border-slate-800/80'
+                }`}
+              >
+                <span className="flex items-center gap-1.5 text-xs text-slate-400">
+                  <Clock className="w-3.5 h-3.5 text-amber-500" />
+                  Previsto
+                </span>
+                <span
+                  className={`text-sm font-bold tabular-nums ${
+                    (summary?.projectedBalance ?? 0) >= 0
+                      ? isLight
+                        ? 'text-emerald-600'
+                        : 'text-emerald-400'
+                      : isLight
+                        ? 'text-rose-600'
+                        : 'text-rose-400'
+                  }`}
+                >
+                  {formatBRL(summary?.projectedBalance ?? 0)}
                 </span>
               </div>
             </div>

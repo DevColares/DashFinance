@@ -55,6 +55,10 @@ export interface Summary {
   totalIncome: number;
   totalExpense: number;
   balance: number;
+  /** Saldo já realizado (entradas realizadas - saídas realizadas). */
+  currentBalance: number;
+  /** Saldo previsto ao fim do período (realizado + previsto). */
+  projectedBalance: number;
   savingsRate: number;
   paidExpense: number;
   pendingExpense: number;
@@ -302,6 +306,8 @@ export async function getFinanceData(month?: string, forceRefresh = false): Prom
   const paidIncomePercent =
     calculatedIncome > 0 ? Number(((paidIncome / calculatedIncome) * 100).toFixed(1)) : 0;
   const calculatedBalance = Number((calculatedIncome - calculatedExpense).toFixed(2));
+  const currentBalance = Number((paidIncome - paidExpense).toFixed(2));
+  const projectedBalance = calculatedBalance;
   const calculatedSavingsRate =
     calculatedIncome > 0 ? (Math.max(0, calculatedBalance) / calculatedIncome) * 100 : 0;
 
@@ -316,6 +322,8 @@ export async function getFinanceData(month?: string, forceRefresh = false): Prom
     totalIncome: calculatedIncome,
     totalExpense: calculatedExpense,
     balance: calculatedBalance,
+    currentBalance,
+    projectedBalance,
     savingsRate: Number(calculatedSavingsRate.toFixed(1)),
     paidExpense,
     pendingExpense,
